@@ -11,7 +11,7 @@ export const requestNonceSchema = z.string().min(8).max(64);
 
 export const idempotencyKeySchema = z.string().min(8).max(128);
 
-export const authVerificationChannelSchema = z.enum(['truecaller_web', 'truecaller_native']);
+export const authVerificationChannelSchema = z.enum(['truecaller_web', 'truecaller_native', 'msg91_otp']);
 
 export const authVerificationStatusSchema = z.enum([
   'pending',
@@ -80,7 +80,7 @@ export const truecallerInitResponseSchema = z.discriminatedUnion('channel', [
 export const truecallerCallbackRequestSchema = z.union([
   z.object({
     requestId: requestNonceSchema,
-    status: z.enum(['flow_invoked', 'user_rejected']),
+    status: z.enum(['flow_invoked', 'user_rejected', 'use_another_number']),
   }),
   z.object({
     requestId: requestNonceSchema,
@@ -112,6 +112,37 @@ export const truecallerStatusResponseSchema = z.discriminatedUnion('status', [
     exchange_token: exchangeTokenSchema,
   }),
 ]);
+
+const indianPhoneSchema = z
+  .string()
+  .trim()
+  .min(10)
+  .max(16)
+  .refine((value) => {
+    const digits = value.replace(/\D/g, '');
+    const normalized = digits.length === 10 ? `91${digits}` : digits.startsWith('91') ? digits : digits;
+    return /^91[6-9]\d{9}$/.test(normalized);
+  }, { message: 'Enter an Indian mobile number' });
+
+export const phoneOtpSendRequestSchema = z.strictObject({
+  phone: indianPhoneSchema,
+});
+
+export const phoneOtpSendResponseSchema = z.object({
+  request_nonce: requestNonceSchema,
+  expires_at: isoTimestampSchema,
+  resend_after_seconds: z.number().int().min(1).max(300),
+});
+
+export const phoneOtpVerifyRequestSchema = z.strictObject({
+  request_nonce: requestNonceSchema,
+  code: z.string().regex(/^\d{6}$/),
+});
+
+export const phoneOtpVerifyResponseSchema = z.object({
+  exchange_token: exchangeTokenSchema,
+  expires_at: isoTimestampSchema,
+});
 
 export const sessionExchangeRequestSchema = z.strictObject({
   request_nonce: requestNonceSchema,
@@ -256,6 +287,11 @@ export type TruecallerCallbackRequest = z.infer<typeof truecallerCallbackRequest
 export type TruecallerCallbackResponse = z.infer<typeof truecallerCallbackResponseSchema>;
 export type TruecallerStatusQuery = z.infer<typeof truecallerStatusQuerySchema>;
 export type TruecallerStatusResponse = z.infer<typeof truecallerStatusResponseSchema>;
+
+export type PhoneOtpSendRequest = z.infer<typeof phoneOtpSendRequestSchema>;
+export type PhoneOtpSendResponse = z.infer<typeof phoneOtpSendResponseSchema>;
+export type PhoneOtpVerifyRequest = z.infer<typeof phoneOtpVerifyRequestSchema>;
+export type PhoneOtpVerifyResponse = z.infer<typeof phoneOtpVerifyResponseSchema>;
 
 export type SessionExchangeRequest = z.infer<typeof sessionExchangeRequestSchema>;
 export type SessionExchangeResponse = z.infer<typeof sessionExchangeResponseSchema>;
