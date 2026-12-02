@@ -112,6 +112,12 @@ export const doctorActiveBookingHintSchema = z.object({
   patient_name: z.string(),
 });
 
+export const startBlockedReasonSchema = z.enum(['not_approved', 'occupied']);
+
+export const doctorConsultationParamsSchema = z.object({
+  bookingId: z.uuid(),
+});
+
 export const doctorDashboardResponseSchema = z.object({
   doctor: doctorMeResponseSchema,
   preferences: doctorPreferencesSchema,
@@ -119,6 +125,9 @@ export const doctorDashboardResponseSchema = z.object({
   offline_search_summary: doctorOfflineSearchSummarySchema,
   latest_consultation: doctorConsultationCardSchema.nullable(),
   active_booking_hint: doctorActiveBookingHintSchema.nullable(),
+  /** Server gate for the Start button. Location is collected on that tap, so it is not a reason here. */
+  start_receiving_allowed: z.boolean(),
+  start_blocked_reason: startBlockedReasonSchema.nullable(),
 });
 
 export const doctorConsultationSearchBySchema = z.enum(['name', 'date', 'iso', 'location']);
@@ -145,6 +154,7 @@ export type DoctorPresencePatchRequest = z.infer<typeof doctorPresencePatchReque
 export type DoctorOfflineSearchSummary = z.infer<typeof doctorOfflineSearchSummarySchema>;
 export type DoctorConsultationCard = z.infer<typeof doctorConsultationCardSchema>;
 export type DoctorDashboardResponse = z.infer<typeof doctorDashboardResponseSchema>;
+export type StartBlockedReason = z.infer<typeof startBlockedReasonSchema>;
 export type DoctorConsultationsQuery = z.infer<typeof doctorConsultationsQuerySchema>;
 export type DoctorConsultationsResponse = z.infer<typeof doctorConsultationsResponseSchema>;
 export type DoctorConsultationDetailResponse = z.infer<typeof doctorConsultationDetailResponseSchema>;
