@@ -49,6 +49,11 @@ export const matchingRequestCreateResponseSchema = z.object({
   dispatched_count: z.number().int().min(0),
 });
 
+export const matchingRequestCancelResponseSchema = z.object({
+  request_id: z.uuid(),
+  status: z.literal('cancelled'),
+});
+
 const limitSchema = z.preprocess(
   (value) => (value === undefined || value === '' ? undefined : value),
   z.coerce.number().int().min(1).max(50).default(20),
@@ -91,6 +96,7 @@ export const doctorIncomingResponseSchema = z.object({
 export type CaregiverPatient = z.infer<typeof caregiverPatientSchema>;
 export type MatchingRequestCreateRequest = z.infer<typeof matchingRequestCreateRequestSchema>;
 export type MatchingRequestCreateResponse = z.infer<typeof matchingRequestCreateResponseSchema>;
+export type MatchingRequestCancelResponse = z.infer<typeof matchingRequestCancelResponseSchema>;
 export type DoctorIncomingQuery = z.infer<typeof doctorIncomingQuerySchema>;
 export type DoctorIncomingItem = z.infer<typeof doctorIncomingItemSchema>;
 export type DoctorIncomingResponse = z.infer<typeof doctorIncomingResponseSchema>;
