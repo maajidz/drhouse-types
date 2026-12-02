@@ -55,14 +55,14 @@ isOneToOne: false
                   ]
                 },"addresses": {
                   Row: {
-                    "account_id": string,"city": string,"country_code": string,"created_at": string,"id": string,"label": string | null,"line1": string,"line2": string | null,"locality": string | null,"location": unknown,"postal_code": string | null,"state": string,"updated_at": string
+                    "account_id": string,"city": string,"country_code": string,"created_at": string,"h3_res7": string | null,"id": string,"label": string | null,"line1": string,"line2": string | null,"locality": string | null,"location": unknown,"postal_code": string | null,"state": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_id": string,"city": string,"country_code"?: string,"created_at"?: string,"id"?: string,"label"?: string | null,"line1": string,"line2"?: string | null,"locality"?: string | null,"location": unknown,"postal_code"?: string | null,"state": string,"updated_at"?: string
+                    "account_id": string,"city": string,"country_code"?: string,"created_at"?: string,"h3_res7"?: string | null,"id"?: string,"label"?: string | null,"line1": string,"line2"?: string | null,"locality"?: string | null,"location": unknown,"postal_code"?: string | null,"state": string,"updated_at"?: string
                   }
                   Update: {
-                    "account_id"?: string,"city"?: string,"country_code"?: string,"created_at"?: string,"id"?: string,"label"?: string | null,"line1"?: string,"line2"?: string | null,"locality"?: string | null,"location"?: unknown,"postal_code"?: string | null,"state"?: string,"updated_at"?: string
+                    "account_id"?: string,"city"?: string,"country_code"?: string,"created_at"?: string,"h3_res7"?: string | null,"id"?: string,"label"?: string | null,"line1"?: string,"line2"?: string | null,"locality"?: string | null,"location"?: unknown,"postal_code"?: string | null,"state"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -439,14 +439,14 @@ isOneToOne: true
                   ]
                 },"doctor_presence": {
                   Row: {
-                    "coarse_location": unknown,"doctor_id": string,"effective_available": boolean,"last_seen_at": string,"location_updated_at": string | null,"updated_at": string,"version": number
+                    "coarse_location": unknown,"doctor_id": string,"effective_available": boolean,"h3_res7": string | null,"last_seen_at": string,"location_updated_at": string | null,"updated_at": string,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "coarse_location"?: unknown,"doctor_id": string,"effective_available"?: boolean,"last_seen_at"?: string,"location_updated_at"?: string | null,"updated_at"?: string,"version"?: number
+                    "coarse_location"?: unknown,"doctor_id": string,"effective_available"?: boolean,"h3_res7"?: string | null,"last_seen_at"?: string,"location_updated_at"?: string | null,"updated_at"?: string,"version"?: number
                   }
                   Update: {
-                    "coarse_location"?: unknown,"doctor_id"?: string,"effective_available"?: boolean,"last_seen_at"?: string,"location_updated_at"?: string | null,"updated_at"?: string,"version"?: number
+                    "coarse_location"?: unknown,"doctor_id"?: string,"effective_available"?: boolean,"h3_res7"?: string | null,"last_seen_at"?: string,"location_updated_at"?: string | null,"updated_at"?: string,"version"?: number
                   }
                   Relationships: [
                     {
@@ -510,6 +510,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"matching_request_dispatches": {
+                  Row: {
+                    "created_at": string,"distance_m": number,"doctor_id": string,"h3_res7": string,"id": string,"request_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"distance_m": number,"doctor_id": string,"h3_res7": string,"id"?: string,"request_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"distance_m"?: number,"doctor_id"?: string,"h3_res7"?: string,"id"?: string,"request_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "matching_request_dispatches_doctor_id_fkey"
+      columns: ["doctor_id"]
+isOneToOne: false
+      referencedRelation: "doctors"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "matching_request_dispatches_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "matching_requests"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"matching_requests": {
                   Row: {
