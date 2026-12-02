@@ -15,6 +15,7 @@ export type {
 export { Constants } from './database.generated.js';
 
 export * from './api/auth.js';
+export * from './api/matching.js';
 
 export type BookingState =
   'BOOKED_PREPARING' | 'ON_THE_WAY' | 'ARRIVED' | 'CONSENT_GATE' | 'CONSULTING' | 'COMPLETE';
