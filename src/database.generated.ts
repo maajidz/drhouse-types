@@ -121,14 +121,14 @@ isOneToOne: false
                   ]
                 },"auth_verification_sessions": {
                   Row: {
-                    "auth_user_id": string | null,"channel": string,"code_challenge": string | null,"completed_at": string | null,"created_at": string,"expires_at": string,"id": string,"otp_attempts": number,"otp_hash": string | null,"phone_e164": string | null,"request_nonce": string,"status": string
+                    "audience": string,"auth_user_id": string | null,"channel": string,"code_challenge": string | null,"completed_at": string | null,"created_at": string,"expires_at": string,"id": string,"otp_attempts": number,"otp_hash": string | null,"phone_e164": string | null,"request_nonce": string,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "auth_user_id"?: string | null,"channel": string,"code_challenge"?: string | null,"completed_at"?: string | null,"created_at"?: string,"expires_at": string,"id"?: string,"otp_attempts"?: number,"otp_hash"?: string | null,"phone_e164"?: string | null,"request_nonce": string,"status"?: string
+                    "audience"?: string,"auth_user_id"?: string | null,"channel": string,"code_challenge"?: string | null,"completed_at"?: string | null,"created_at"?: string,"expires_at": string,"id"?: string,"otp_attempts"?: number,"otp_hash"?: string | null,"phone_e164"?: string | null,"request_nonce": string,"status"?: string
                   }
                   Update: {
-                    "auth_user_id"?: string | null,"channel"?: string,"code_challenge"?: string | null,"completed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"otp_attempts"?: number,"otp_hash"?: string | null,"phone_e164"?: string | null,"request_nonce"?: string,"status"?: string
+                    "audience"?: string,"auth_user_id"?: string | null,"channel"?: string,"code_challenge"?: string | null,"completed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"otp_attempts"?: number,"otp_hash"?: string | null,"phone_e164"?: string | null,"request_nonce"?: string,"status"?: string
                   }
                   Relationships: [
                     
