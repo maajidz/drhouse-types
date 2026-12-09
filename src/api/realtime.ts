@@ -181,6 +181,8 @@ export const doctorIncomingDetailSchema = z.object({
   rough_area: z.string().min(1).max(120).nullable(),
   candidate_version: z.number().int().min(0),
   hold_expires_at: isoTimestampSchema.nullable(),
+  /** Set when the patient has confirmed and a booking row exists for this request. */
+  booking_id: z.uuid().nullable(),
 });
 
 export const doctorIncomingActionRequestSchema = z.strictObject({
