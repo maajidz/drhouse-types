@@ -15,8 +15,10 @@ export type {
 export { Constants } from './database.generated.js';
 
 export * from './api/auth.js';
+export * from './api/bookings.js';
 export * from './api/doctor-home.js';
 export * from './api/matching.js';
+export * from './api/matching-confirm.js';
 export * from './api/realtime.js';
 
 export type BookingState =
