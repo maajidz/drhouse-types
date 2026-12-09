@@ -79,9 +79,12 @@ const matchingRadiusKmSchema = z.union([
   z.literal(18),
 ]);
 
+/** Statuses `GET /v1/doctors/incoming` can return. A hold moves the request to `offer_presented`. */
+export const doctorIncomingListStatusSchema = z.enum(['searching', 'offer_presented']);
+
 export const doctorIncomingItemSchema = z.object({
   request_id: z.uuid(),
-  status: z.literal('searching'),
+  status: doctorIncomingListStatusSchema,
   distance_m: z.number().int().min(0),
   female_doctor_only: z.boolean(),
   radius_km: matchingRadiusKmSchema,

@@ -87,6 +87,23 @@ export const doctorPresencePatchRequestSchema = z.strictObject({
   lng: z.number().min(-180).max(180),
 });
 
+/** One tap: write the fix, turn receiving on, then seed the location index. */
+export const doctorStartReceivingRequestSchema = z.strictObject({
+  expected_preferences_version: z.number().int().min(0),
+  expected_presence_version: z.number().int().min(0),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  accuracy_m: z.number().finite().positive().lte(100),
+  /** Same clock as the Start fix; seeds Redis so the first watch batch is not rejected as stale. */
+  captured_at: z.iso.datetime({ offset: true }),
+});
+
+export const doctorStartReceivingResponseSchema = z.object({
+  preferences: doctorPreferencesSchema,
+  presence: doctorPresenceSummarySchema,
+  location_index_seeded: z.boolean(),
+});
+
 export const doctorOfflineSearchSummarySchema = z.object({
   count: z.number().int().min(0).nullable(),
   available: z.boolean(),
@@ -151,6 +168,8 @@ export type DoctorPreferences = z.infer<typeof doctorPreferencesSchema>;
 export type DoctorPreferencesPatchRequest = z.infer<typeof doctorPreferencesPatchRequestSchema>;
 export type DoctorPresenceSummary = z.infer<typeof doctorPresenceSummarySchema>;
 export type DoctorPresencePatchRequest = z.infer<typeof doctorPresencePatchRequestSchema>;
+export type DoctorStartReceivingRequest = z.infer<typeof doctorStartReceivingRequestSchema>;
+export type DoctorStartReceivingResponse = z.infer<typeof doctorStartReceivingResponseSchema>;
 export type DoctorOfflineSearchSummary = z.infer<typeof doctorOfflineSearchSummarySchema>;
 export type DoctorConsultationCard = z.infer<typeof doctorConsultationCardSchema>;
 export type DoctorDashboardResponse = z.infer<typeof doctorDashboardResponseSchema>;
