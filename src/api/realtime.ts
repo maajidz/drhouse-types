@@ -133,6 +133,14 @@ export const matchingRequestParamsSchema = z.strictObject({
   id: z.uuid(),
 });
 
+/** Patient-visible doctor card on GET matching request. No address or phone. */
+export const patientDoctorOfferSnapshotSchema = z.object({
+  doctor_id: z.uuid(),
+  display_name: z.string().min(1).max(120),
+  credentials_label: z.string().min(1).max(80),
+  distance_m: z.number().int().min(0),
+});
+
 export const matchingRequestGetResponseSchema = z.object({
   request_id: z.uuid(),
   status: matchingRequestStatusSchema,
@@ -140,6 +148,9 @@ export const matchingRequestGetResponseSchema = z.object({
   /** Active patient-visible hold deadline. Null when no hold is active. */
   hold_expires_at: isoTimestampSchema.nullable(),
   version: z.number().int().min(1),
+  booking_id: z.uuid().nullable(),
+  hold_extension_used: z.boolean(),
+  offer: patientDoctorOfferSnapshotSchema.nullable(),
 });
 
 export const candidateStateSchema = z.enum([
@@ -253,6 +264,7 @@ export type NotificationBatchResponse = z.infer<typeof notificationBatchResponse
 export type NotificationBatchResult = z.infer<typeof notificationBatchResultSchema>;
 export type DoctorOfferEventPayload = z.infer<typeof doctorOfferEventPayloadSchema>;
 export type MatchingRequestStatus = z.infer<typeof matchingRequestStatusSchema>;
+export type PatientDoctorOfferSnapshot = z.infer<typeof patientDoctorOfferSnapshotSchema>;
 export type MatchingRequestGetResponse = z.infer<typeof matchingRequestGetResponseSchema>;
 export type DoctorIncomingDetail = z.infer<typeof doctorIncomingDetailSchema>;
 export type DoctorIncomingActionRequest = z.infer<typeof doctorIncomingActionRequestSchema>;
