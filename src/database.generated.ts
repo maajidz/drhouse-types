@@ -499,14 +499,14 @@ isOneToOne: false
                   ]
                 },"domain_events": {
                   Row: {
-                    "aggregate_id": string,"aggregate_type": string,"aggregate_version": number,"created_at": string,"event_id": string,"event_type": string,"id": string,"occurred_at": string,"payload": NonNullable<Json>,"published_at": string | null
+                    "aggregate_id": string,"aggregate_type": string,"aggregate_version": number,"attempt_count": number,"available_at": string,"created_at": string,"dead_lettered_at": string | null,"event_id": string,"event_type": string,"id": string,"last_error_code": string | null,"locked_by": string | null,"locked_until": string | null,"occurred_at": string,"payload": NonNullable<Json>,"published_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "aggregate_id": string,"aggregate_type": string,"aggregate_version": number,"created_at"?: string,"event_id": string,"event_type": string,"id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"published_at"?: string | null
+                    "aggregate_id": string,"aggregate_type": string,"aggregate_version": number,"attempt_count"?: number,"available_at"?: string,"created_at"?: string,"dead_lettered_at"?: string | null,"event_id": string,"event_type": string,"id"?: string,"last_error_code"?: string | null,"locked_by"?: string | null,"locked_until"?: string | null,"occurred_at"?: string,"payload"?: NonNullable<Json>,"published_at"?: string | null
                   }
                   Update: {
-                    "aggregate_id"?: string,"aggregate_type"?: string,"aggregate_version"?: number,"created_at"?: string,"event_id"?: string,"event_type"?: string,"id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"published_at"?: string | null
+                    "aggregate_id"?: string,"aggregate_type"?: string,"aggregate_version"?: number,"attempt_count"?: number,"available_at"?: string,"created_at"?: string,"dead_lettered_at"?: string | null,"event_id"?: string,"event_type"?: string,"id"?: string,"last_error_code"?: string | null,"locked_by"?: string | null,"locked_until"?: string | null,"occurred_at"?: string,"payload"?: NonNullable<Json>,"published_at"?: string | null
                   }
                   Relationships: [
                     
