@@ -31,6 +31,10 @@ export const VITAL_UNIT = {
   rbs: 'mg/dL',
 } as const;
 
+export function vitalUnit(kind: VitalKind): (typeof VITAL_UNIT)[VitalKind] {
+  return VITAL_UNIT[kind];
+}
+
 const expectedVersion = z.number().int().min(1);
 
 export const consentWriteRequestSchema = z.strictObject({
@@ -120,7 +124,7 @@ export const clinicalStreamEventSchema = z.discriminatedUnion('type', [
     type: z.literal('vital.recorded'),
     cursor: cursorSchema,
     booking_id: z.uuid(),
-    reading: z.union([patientVitalReadingSchema, doctorVitalReadingSchema]),
+    reading: z.union([doctorVitalReadingSchema, patientVitalReadingSchema]),
   }),
   z.object({
     type: z.literal('vital.cleared'),

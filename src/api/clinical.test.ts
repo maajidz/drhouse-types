@@ -7,6 +7,7 @@ import {
   doctorPushDataSchema,
   noteWriteRequestSchema,
   patientClinicalSnapshotSchema,
+  vitalUnit,
   vitalWriteRequestSchema,
 } from './clinical.js';
 import { doctorPushDataSchema as pushFromRealtime } from './realtime.js';
@@ -30,6 +31,8 @@ describe('clinical contracts', () => {
     assert.equal(VITAL_RANGES.rr.max, 80);
     assert.equal(VITAL_RANGES.rbs.min, 10);
     assert.equal(VITAL_RANGES.rbs.max, 1500);
+    assert.equal(vitalUnit('temp_f'), '°F');
+    assert.equal(vitalUnit('pulse'), 'bpm');
     assert.equal(vitalWriteRequestSchema.safeParse({
       expected_version: 4,
       bp_systolic: 29,
@@ -90,5 +93,25 @@ describe('clinical contracts', () => {
       },
     });
     assert.equal(stream.success, true);
+    const vitalRecorded = clinicalStreamEventSchema.parse({
+      type: 'vital.recorded',
+      cursor: '2026-12-10T07:00:01.000Z|22222222-2222-4222-8222-222222222222',
+      booking_id: BOOKING,
+      reading: {
+        vital_kind: 'pulse',
+        unit: 'bpm',
+        systolic: null,
+        diastolic: null,
+        value: 72,
+        is_not_recordable: true,
+        revision: 1,
+      },
+    });
+    assert.equal(vitalRecorded.type, 'vital.recorded');
+    if (vitalRecorded.type !== 'vital.recorded') {
+      throw new Error('expected vital.recorded');
+    }
+    assert.equal(vitalRecorded.reading.is_not_recordable, true);
+    assert.equal(vitalRecorded.reading.revision, 1);
   });
 });
