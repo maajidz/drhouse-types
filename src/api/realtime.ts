@@ -7,7 +7,7 @@
  * It must not grow a name, phone, address, or clinical field.
  */
 import { z } from 'zod';
-import { doctorRadiusKmSchema } from './doctor-home.js';
+import { doctorRadiusKmSchema, visitStageSchema } from './doctor-home.js';
 
 const isoTimestampSchema = z.iso.datetime({ offset: true });
 
@@ -224,6 +224,9 @@ export const DOCTOR_ANDROID_PUSH_CHANNEL_ID = 'visit-requests';
 export const doctorPushDataSchema = z.strictObject({
   notification_id: z.uuid(),
   request_id: z.uuid(),
+  kind: z.enum(['offer', 'visit_stage']).optional(),
+  booking_id: z.uuid().optional(),
+  visit_stage: visitStageSchema.optional(),
 });
 
 const doctorPushTokenSchema = z
