@@ -131,6 +131,8 @@ export const doctorActiveBookingHintSchema = z.object({
 
 export const startBlockedReasonSchema = z.enum(['not_approved', 'occupied']);
 
+export const unavailableReasonSchema = z.enum(['not_approved', 'on_visit', 'location_stale']);
+
 export const doctorConsultationParamsSchema = z.object({
   bookingId: z.uuid(),
 });
@@ -145,6 +147,8 @@ export const doctorDashboardResponseSchema = z.object({
   /** Server gate for the Start button. Location is collected on that tap, so it is not a reason here. */
   start_receiving_allowed: z.boolean(),
   start_blocked_reason: startBlockedReasonSchema.nullable(),
+  /** Why the pill is Unavailable while receiving is on. Null when not receiving or when eligible. */
+  unavailable_reason: unavailableReasonSchema.nullable(),
 });
 
 export const doctorConsultationSearchBySchema = z.enum(['name', 'date', 'iso', 'location']);
@@ -174,6 +178,7 @@ export type DoctorOfflineSearchSummary = z.infer<typeof doctorOfflineSearchSumma
 export type DoctorConsultationCard = z.infer<typeof doctorConsultationCardSchema>;
 export type DoctorDashboardResponse = z.infer<typeof doctorDashboardResponseSchema>;
 export type StartBlockedReason = z.infer<typeof startBlockedReasonSchema>;
+export type UnavailableReason = z.infer<typeof unavailableReasonSchema>;
 export type DoctorConsultationsQuery = z.infer<typeof doctorConsultationsQuerySchema>;
 export type DoctorConsultationsResponse = z.infer<typeof doctorConsultationsResponseSchema>;
 export type DoctorConsultationDetailResponse = z.infer<typeof doctorConsultationDetailResponseSchema>;
