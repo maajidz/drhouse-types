@@ -38,7 +38,7 @@ export const bookingGetResponseSchema = z.object({
   doctor: patientDoctorOfferSnapshotSchema,
   eta_seconds: z.number().int().min(0).nullable(),
   hold_expires_at: isoTimestampSchema.nullable(),
-  doctor_location: doctorLocationSchema.nullable().optional(),
+  doctor_location: doctorLocationSchema.nullable(),
 });
 
 /** Server validates edges; clients send desired terminal stage for allowed transitions only. */
