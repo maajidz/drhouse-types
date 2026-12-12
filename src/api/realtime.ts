@@ -60,6 +60,19 @@ export const presenceSnapshotResponseSchema = z.object({
   effective_available: z.boolean(),
 });
 
+/** Clock touch from the location service. No point and no sample time. The API sets last_seen_at to now(). */
+export const presenceFreshnessRequestSchema = z.strictObject({
+  doctor_id: z.uuid(),
+});
+
+export const presenceFreshnessResponseSchema = z.object({
+  doctor_id: z.uuid(),
+  applied: z.boolean(),
+  /** Null only when no doctor_presence row exists. A row always has last_seen_at. */
+  last_seen_at: isoTimestampSchema.nullable(),
+  effective_available: z.boolean(),
+});
+
 export const notificationEntityDataSchema = z.strictObject({
   schema_version: z.literal(1),
   request_id: z.uuid(),
@@ -151,6 +164,8 @@ export const matchingRequestGetResponseSchema = z.object({
   booking_id: z.uuid().nullable(),
   hold_extension_used: z.boolean(),
   offer: patientDoctorOfferSnapshotSchema.nullable(),
+  /** Rows in matching_request_dispatches for this request. Zero means nobody was logged. */
+  dispatched_count: z.number().int().min(0),
 });
 
 export const candidateStateSchema = z.enum([
@@ -261,6 +276,8 @@ export type LocationIngestSample = z.infer<typeof locationIngestSampleSchema>;
 export type LocationIngestBatch = z.infer<typeof locationIngestBatchSchema>;
 export type PresenceSnapshotRequest = z.infer<typeof presenceSnapshotRequestSchema>;
 export type PresenceSnapshotResponse = z.infer<typeof presenceSnapshotResponseSchema>;
+export type PresenceFreshnessRequest = z.infer<typeof presenceFreshnessRequestSchema>;
+export type PresenceFreshnessResponse = z.infer<typeof presenceFreshnessResponseSchema>;
 export type NotificationEntityData = z.infer<typeof notificationEntityDataSchema>;
 export type LocationNearbyQuery = z.infer<typeof locationNearbyQuerySchema>;
 export type LocationNearbyResponse = z.infer<typeof locationNearbyResponseSchema>;
