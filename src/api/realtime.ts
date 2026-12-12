@@ -22,6 +22,35 @@ export const doctorLocationSessionResponseSchema = z.object({
   expires_in: z.number().int().positive(),
 });
 
+const locationIngestJwtSharedClaimsSchema = z.object({
+  /** `doctors.id` — never a GoTrue user id. */
+  sub: z.uuid(),
+  aud: z.literal('location'),
+  purpose: z.literal('location_ingest'),
+  iat: z.number().int(),
+  exp: z.number().int(),
+});
+
+/**
+ * HS256 payload minted by the backend for `POST /v1/location` (Rust location-service).
+ * Extensions beyond the standard realtime session:
+ * - `ingest_mode`: `matching` updates doctor_presence GEO; `visit` routes to visit Redis only.
+ * - `visit_booking_id`: required when `ingest_mode` is `visit`; omitted for matching.
+ */
+export const locationIngestJwtClaimsSchema = z.discriminatedUnion('ingest_mode', [
+  locationIngestJwtSharedClaimsSchema
+    .extend({
+      ingest_mode: z.literal('matching'),
+    })
+    .strict(),
+  locationIngestJwtSharedClaimsSchema
+    .extend({
+      ingest_mode: z.literal('visit'),
+      visit_booking_id: z.uuid(),
+    })
+    .strict(),
+]);
+
 export const doctorNotificationSessionResponseSchema = z.object({
   token: z.string().min(1),
   token_type: z.literal('bearer'),
@@ -254,6 +283,7 @@ export const doctorDeviceRevokeResponseSchema = z.object({
 });
 
 export type DoctorLocationSessionResponse = z.infer<typeof doctorLocationSessionResponseSchema>;
+export type LocationIngestJwtClaims = z.infer<typeof locationIngestJwtClaimsSchema>;
 export type DoctorNotificationSessionResponse = z.infer<
   typeof doctorNotificationSessionResponseSchema
 >;
