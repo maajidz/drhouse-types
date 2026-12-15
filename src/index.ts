@@ -22,6 +22,7 @@ export * from './api/matching.js';
 export * from './api/matching-confirm.js';
 export * from './api/realtime.js';
 export * from './api/visit-location.js';
+export * from './api/visit-location-stream.js';
 
 export type BookingState =
   'BOOKED_PREPARING' | 'ON_THE_WAY' | 'ARRIVED' | 'CONSENT_GATE' | 'CONSULTING' | 'COMPLETE';
