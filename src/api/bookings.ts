@@ -6,6 +6,8 @@ import { z } from 'zod';
 import { visitStageSchema } from './doctor-home.js';
 import { patientDoctorOfferSnapshotSchema } from './realtime.js';
 
+export { doctorLocationSchema, type DoctorLocation } from './visit-location-stream.js';
+
 const isoTimestampSchema = z.iso.datetime({ offset: true });
 
 export const bookingParamsSchema = z.strictObject({
