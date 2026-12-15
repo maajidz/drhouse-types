@@ -56,11 +56,26 @@ describe('clinical contracts', () => {
       content: 'Sore throat',
       clear: false,
     }).success, true);
+    assert.equal(
+      consentWriteRequestSchema.safeParse({
+        expected_version: 2,
+        consent_kind: 'treatment',
+        answer: 'agreed',
+        attestation: {
+          channel: 'verbal',
+          method: 'doctor_attested',
+          location_capture: 'ok',
+          doctor_location: { lat: 28.6, lng: 77.2, accuracy_m: 12 },
+        },
+      }).success,
+      true,
+    );
     const snapshot = patientClinicalSnapshotSchema.parse({
       viewer: 'patient',
       booking_id: BOOKING,
       visit_stage: 'consulting',
       version: 5,
+      treatment_consent: 'agreed',
       vitals: [{ vital_kind: 'pulse', unit: 'bpm', systolic: null, diastolic: null, value: 72 }],
       note: null,
     });
@@ -88,6 +103,7 @@ describe('clinical contracts', () => {
         booking_id: BOOKING,
         visit_stage: 'consulting',
         version: 5,
+        treatment_consent: null,
         vitals: [],
         note: null,
       },

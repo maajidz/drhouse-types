@@ -37,11 +37,40 @@ export function vitalUnit(kind: VitalKind): (typeof VITAL_UNIT)[VitalKind] {
 
 const expectedVersion = z.number().int().min(1);
 
-export const consentWriteRequestSchema = z.strictObject({
-  expected_version: expectedVersion,
-  consent_kind: z.enum(['audio', 'caregiver_share']),
-  answer: z.enum(['agreed', 'declined']),
+export const consentKindSchema = z.enum(['audio', 'caregiver_share', 'treatment']);
+export type ConsentKind = z.infer<typeof consentKindSchema>;
+
+export const consentDoctorLocationSchema = z.strictObject({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  accuracy_m: z.number().positive().optional(),
+  captured_at: z.string().datetime().optional(),
 });
+
+export const consentAttestationSchema = z.strictObject({
+  channel: z.literal('verbal'),
+  method: z.literal('doctor_attested'),
+  location_capture: z.enum(['ok', 'unavailable', 'inaccurate']),
+  doctor_location: consentDoctorLocationSchema.nullable(),
+});
+
+export const consentWriteRequestSchema = z
+  .strictObject({
+    expected_version: expectedVersion,
+    consent_kind: consentKindSchema,
+    answer: z.enum(['agreed', 'declined']),
+    attestation: consentAttestationSchema.optional(),
+  })
+  .superRefine((body, ctx) => {
+    if (body.consent_kind === 'treatment' && body.answer === 'agreed' && !body.attestation) {
+      ctx.addIssue({ code: 'custom', message: 'attestation_required', path: ['attestation'] });
+    }
+    if (body.consent_kind !== 'treatment' && body.attestation !== undefined) {
+      ctx.addIssue({ code: 'custom', message: 'attestation_not_allowed', path: ['attestation'] });
+    }
+  });
+
+export const treatmentConsentStatusSchema = z.enum(['agreed', 'declined']).nullable();
 
 const tenth = z.number().refine((value) => Math.abs(value * 10 - Math.round(value * 10)) < 1e-9, {
   message: 'temp_tenth',
@@ -96,6 +125,7 @@ const snapshotBase = {
 export const patientClinicalSnapshotSchema = z.object({
   viewer: z.literal('patient'),
   ...snapshotBase,
+  treatment_consent: treatmentConsentStatusSchema,
   vitals: z.array(patientVitalReadingSchema),
 });
 
@@ -104,6 +134,7 @@ export const doctorClinicalSnapshotSchema = z.object({
   ...snapshotBase,
   caregiver_booking: z.boolean(),
   caregiver_share: z.enum(['agreed', 'declined']).nullable(),
+  treatment_consent: treatmentConsentStatusSchema,
   vitals: z.array(doctorVitalReadingSchema),
 });
 
@@ -144,6 +175,14 @@ export const clinicalStreamEventSchema = z.discriminatedUnion('type', [
     cursor: cursorSchema,
     booking_id: z.uuid(),
     visit_stage: visitStageSchema,
+    version: expectedVersion,
+  }),
+  z.object({
+    type: z.literal('consent.recorded'),
+    cursor: cursorSchema,
+    booking_id: z.uuid(),
+    consent_kind: consentKindSchema,
+    answer: z.enum(['agreed', 'declined']),
     version: expectedVersion,
   }),
 ]);
